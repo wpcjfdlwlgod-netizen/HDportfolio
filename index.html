@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포트폴리오 | 현대제철 연주정비</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --bg:#f4f6f9;
+    --surface:#ffffff;
+    --ink:#121826;
+    --ink-2:#4a5568;
+    --ink-3:#8a94a6;
+    --line:#e3e8ef;
+    --navy:#0f1f3a;
+    --navy-2:#1b3360;
+    --accent:#ff6a13;      /* 쇳물 오렌지 */
+    --accent-soft:#fff1e8;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 4px 16px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+  /* ---------- 상단 바 ---------- */
+  header.top{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em}
+  .brand-mark{
+    width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-2));
+    display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;
+    position:relative;overflow:hidden;
+  }
+  .brand-mark::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--accent)}
+  nav.links{display:flex;gap:4px}
+  nav.links a{padding:8px 12px;border-radius:8px;font-size:14px;color:var(--ink-2);font-weight:500;transition:background .12s,color .12s}
+  nav.links a:hover{background:var(--bg);color:var(--ink)}
+  nav.links a:active{transform:scale(.96)}
+  .edit-btn{
+    margin-left:8px;padding:8px 14px;border-radius:8px;font-size:13px;font-weight:600;
+    border:1px solid var(--line);background:var(--surface);transition:all .12s;
+  }
+  .edit-btn:hover{border-color:var(--ink-3)}
+  .edit-btn:active{transform:scale(.95)}
+  .edit-btn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* ---------- 히어로 ---------- */
+  .hero{
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;position:relative;overflow:hidden;
+  }
+  .hero::before{ /* 연주 슬래브 흐름을 연상시키는 패턴 */
+    content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px);
+    mask-image:linear-gradient(180deg,#000 30%,transparent);
+  }
+  .hero::after{
+    content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,106,19,.35),transparent 65%);
+  }
+  .hero .wrap{position:relative;z-index:1;padding-top:72px;padding-bottom:88px;display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,106,19,.25)}
+  .hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;letter-spacing:-.03em;margin:18px 0 14px;font-weight:800}
+  .hero h1 .hl{color:var(--accent)}
+  .hero p.lead{font-size:clamp(15px,1.8vw,17px);color:rgba(255,255,255,.78);max-width:520px}
+  .hero-cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:10px;
+    font-weight:600;font-size:15px;transition:transform .08s ease,box-shadow .15s,background .15s;
+    position:relative;overflow:hidden;
+  }
+  .btn:active{transform:scale(.96)}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 20px rgba(255,106,19,.35)}
+  .btn-primary:hover{background:#ff7a2d}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14)}
+
+  .id-card{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:20px;padding:24px;backdrop-filter:blur(6px);
+  }
+  .avatar{
+    width:72px;height:72px;border-radius:18px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),#ff9a55);font-size:28px;font-weight:800;color:#fff;
+  }
+  .id-card .nm{font-size:22px;font-weight:700;margin-top:16px}
+  .id-card .rl{color:rgba(255,255,255,.7);font-size:14px}
+  .id-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+  .id-stats div{background:rgba(255,255,255,.06);border-radius:12px;padding:12px}
+  .id-stats b{display:block;font-size:24px;font-weight:800;color:var(--accent);line-height:1.1}
+  .id-stats span{font-size:12px;color:rgba(255,255,255,.65)}
+
+  /* ---------- 섹션 공통 ---------- */
+  section.block{padding:72px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:28px}
+  .sec-head .k{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.08em}
+  .sec-head h2{font-size:clamp(22px,3vw,30px);letter-spacing:-.02em;font-weight:800}
+  .sec-head p{color:var(--ink-2);font-size:15px}
+
+  /* ---------- 프로필 정보 카드 ---------- */
+  .info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-56px;position:relative;z-index:2}
+  .info{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s;
+  }
+  .info:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(16,24,40,.1)}
+  .info .ic{
+    width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent);
+    display:grid;place-items:center;margin-bottom:14px;
+  }
+  .info .lb{font-size:13px;color:var(--ink-3);font-weight:600}
+  .info .vl{font-size:18px;font-weight:700;margin-top:2px;letter-spacing:-.01em}
+
+  /* ---------- 소개 + 업무 ---------- */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .panel h3{font-size:18px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+  .panel h3::before{content:"";width:4px;height:18px;border-radius:2px;background:var(--accent)}
+  .panel p{color:var(--ink-2);font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink-2)}
+
+  /* ---------- 경력 타임라인 ---------- */
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+  .tl-item{position:relative;padding-bottom:22px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-item::before{
+    content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;
+    background:var(--surface);border:3px solid var(--accent);
+  }
+  .tl-item .yr{font-size:13px;font-weight:700;color:var(--accent)}
+  .tl-item .tt{font-weight:700;font-size:16px}
+  .tl-item .ds{color:var(--ink-2);font-size:14px}
+
+  /* ---------- 결과물 버튼 ---------- */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .proj{
+    display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+    transition:transform .12s ease,box-shadow .15s,border-color .15s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .proj:hover{border-color:var(--accent);box-shadow:0 10px 30px rgba(255,106,19,.14)}
+  .proj:active{transform:scale(.97)}
+  .proj .num{
+    width:56px;height:56px;border-radius:14px;display:grid;place-items:center;
+    font-size:26px;font-weight:800;background:var(--navy);color:#fff;transition:background .15s;
+  }
+  .proj:hover .num{background:var(--accent)}
+  .proj.final .num{background:var(--accent)}
+  .proj .badge{
+    position:absolute;top:20px;right:20px;font-size:11px;font-weight:700;letter-spacing:.04em;
+    padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--ink-2);
+  }
+  .proj.final .badge{background:var(--accent-soft);color:var(--accent)}
+  .proj h3{font-size:19px;font-weight:700;margin-top:18px;letter-spacing:-.01em}
+  .proj p{font-size:14px;color:var(--ink-2);margin-top:4px;flex:1}
+  .proj .go{
+    margin-top:20px;display:flex;align-items:center;justify-content:space-between;
+    font-size:14px;font-weight:600;color:var(--ink);padding-top:16px;border-top:1px solid var(--line);
+  }
+  .proj .go svg{transition:transform .15s}
+  .proj:hover .go svg{transform:translateX(4px)}
+
+  /* 클릭 리플 */
+  .ripple{position:absolute;border-radius:50%;transform:scale(0);background:rgba(255,106,19,.25);
+    animation:rip .45s ease-out;pointer-events:none}
+  .btn-primary .ripple{background:rgba(255,255,255,.4)}
+  @keyframes rip{to{transform:scale(4);opacity:0}}
+
+  /* ---------- 편집 모드 ---------- */
+  body.editing [data-key]{outline:2px dashed rgba(255,106,19,.55);outline-offset:3px;border-radius:4px;cursor:text}
+  body.editing [data-key]:focus{outline-style:solid;background:rgba(255,106,19,.06)}
+  .edit-bar{
+    position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:60;
+    background:var(--ink);color:#fff;border-radius:14px;padding:10px 10px 10px 18px;
+    display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);
+    transition:transform .2s ease;max-width:calc(100% - 24px);
+  }
+  body.editing .edit-bar{transform:translate(-50%,0)}
+  .edit-bar button{padding:8px 12px;border-radius:8px;font-weight:600;font-size:13px;white-space:nowrap}
+  .edit-bar .save{background:var(--accent)}
+  .edit-bar .reset{background:rgba(255,255,255,.12)}
+  .edit-bar button:active{transform:scale(.95)}
+  .toast{
+    position:fixed;top:76px;left:50%;transform:translate(-50%,-20px);opacity:0;z-index:70;
+    background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:14px;font-weight:600;
+    transition:all .2s;pointer-events:none;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  footer{border-top:1px solid var(--line);padding:28px 0;color:var(--ink-3);font-size:13px;text-align:center}
+
+  /* ---------- 반응형 ---------- */
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;padding-top:48px}
+    .info-grid{grid-template-columns:repeat(2,1fr)}
+    .proj-grid{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    .proj{flex-direction:row;align-items:center;gap:16px;padding:18px}
+    .proj h3{margin-top:0;font-size:17px}
+    .proj .body{flex:1;min-width:0}
+    .proj .go{border:0;padding:0;margin:0}
+    .proj .go span{display:none}
+    .proj .badge{position:static;display:inline-block;margin-bottom:4px}
+  }
+  @media (max-width:560px){
+    nav.links a:not(.keep){display:none}
+    section.block{padding:52px 0}
+    .info{padding:16px}
+    .info .vl{font-size:16px}
+    .panel{padding:22px}
+    .edit-bar span{display:none}
+  }
+  @media (min-width:901px){ .proj .body{display:contents} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#home" class="brand"><span class="brand-mark">HS</span><span data-key="brand">My Portfolio</span></a>
+    <div style="display:flex;align-items:center">
+      <nav class="links">
+        <a href="#about">소개</a>
+        <a href="#career">경력</a>
+        <a href="#works" class="keep">결과물</a>
+      </nav>
+      <button class="edit-btn" id="editBtn" type="button">✏️ 편집</button>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot"></span><span data-key="company">현대제철</span> · <span data-key="dept">연주정비</span></span>
+      <h1>안정적인 생산을 지키는<br><span class="hl" data-key="headline">연주설비 정비 엔지니어</span></h1>
+      <p class="lead" data-key="lead">설비가 멈추지 않도록 현장을 살피고, 데이터와 디지털 도구로 정비 업무를 더 똑똑하게 만드는 일에 관심이 많습니다.</p>
+      <div class="hero-cta">
+        <a href="#works" class="btn btn-primary">결과물 보기
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#about" class="btn btn-ghost">자기소개</a>
+      </div>
+    </div>
+
+    <div class="id-card">
+      <div class="avatar" id="avatar">홍</div>
+      <div class="nm" data-key="name">홍길동</div>
+      <div class="rl"><span data-key="company">현대제철</span> · <span data-key="dept">연주정비</span></div>
+      <div class="id-stats">
+        <div><b><span data-key="years">4</span>년</b><span>정비 경력</span></div>
+        <div><b>3</b><span>바이브코딩 결과물</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 정보 카드 ================= -->
+<div class="wrap">
+  <div class="info-grid">
+    <div class="info">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div>
+      <div class="lb">회사</div>
+      <div class="vl" data-key="company">현대제철</div>
+    </div>
+    <div class="info">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M17 4a4 4 0 0 1 0 8M22 21c0-3-1.8-5.6-4.5-6.6"/></svg></div>
+      <div class="lb">소속</div>
+      <div class="vl" data-key="dept">연주정비</div>
+    </div>
+    <div class="info">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+      <div class="lb">담당업무</div>
+      <div class="vl" data-key="role">연주설비정비</div>
+    </div>
+    <div class="info">
+      <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+      <div class="lb">주요경력</div>
+      <div class="vl"><span data-key="years">4</span>년</div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 소개 / 업무 ================= -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="k">ABOUT</div>
+        <h2>자기소개</h2>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>안녕하세요</h3>
+        <p data-key="intro"><span>현대제철</span> 연주정비 소속으로 연주설비 정비를 담당하고 있습니다. 4년간 현장에서 쌓은 설비 경험을 바탕으로, 반복되는 업무를 디지털 도구로 개선하는 바이브코딩에 도전하고 있습니다.</p>
+      </div>
+      <div class="panel">
+        <h3>담당 업무</h3>
+        <p data-key="roleDesc">연속주조(연주) 설비의 예방정비와 돌발 고장 대응을 맡고 있으며, 설비 상태를 점검하고 안정적인 조업이 이어지도록 지원합니다.</p>
+        <div class="tags">
+          <span class="tag" data-key="tag1">연주설비정비</span>
+          <span class="tag" data-key="tag2">예방정비</span>
+          <span class="tag" data-key="tag3">고장 대응</span>
+          <span class="tag" data-key="tag4">바이브코딩</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 경력 ================= -->
+<section class="block" id="career" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="k">CAREER</div>
+        <h2>주요 경력</h2>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="yr" data-key="c1y">현재</div>
+          <div class="tt" data-key="c1t">현대제철 연주정비 · 연주설비정비</div>
+          <div class="ds" data-key="c1d">연주설비 정비 업무 수행 (경력 4년)</div>
+        </div>
+        <div class="tl-item">
+          <div class="yr" data-key="c2y">2026</div>
+          <div class="tt" data-key="c2t">바이브코딩 프로젝트</div>
+          <div class="ds" data-key="c2d">업무 개선을 위한 웹도구 제작 (결과물 1·2, 최종 프로젝트)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 결과물 ================= -->
+<section class="block" id="works" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="k">WORKS</div>
+        <h2>결과물</h2>
+      </div>
+      <p>카드를 눌러 각 결과물로 이동하세요</p>
+    </div>
+    <div class="proj-grid">
+      <a href="1.html" class="proj">
+        <div class="num">1</div>
+        <div class="body">
+          <span class="badge">VIBE CODING</span>
+          <h3 data-key="p1t">바이브코딩 결과물 1</h3>
+          <p data-key="p1d">첫 번째 바이브코딩 실습 결과물</p>
+        </div>
+        <div class="go"><span>열어보기</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+      <a href="2.html" class="proj">
+        <div class="num">2</div>
+        <div class="body">
+          <span class="badge">VIBE CODING</span>
+          <h3 data-key="p2t">바이브코딩 결과물 2</h3>
+          <p data-key="p2d">두 번째 바이브코딩 실습 결과물</p>
+        </div>
+        <div class="go"><span>열어보기</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+      <a href="3.html" class="proj final">
+        <div class="num">3</div>
+        <div class="body">
+          <span class="badge">FINAL</span>
+          <h3 data-key="p3t">최종 프로젝트</h3>
+          <p data-key="p3d">현장 업무 개선을 위한 최종 프로젝트</p>
+        </div>
+        <div class="go"><span>열어보기</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="yr"></span> <span data-key="name">홍길동</span> · <span data-key="company">현대제철</span> <span data-key="dept">연주정비</span>
+</footer>
+
+<div class="edit-bar">
+  <span>점선 영역을 클릭해 바로 수정하세요</span>
+  <button class="reset" id="resetBtn" type="button">초기화</button>
+  <button class="save" id="saveBtn" type="button">저장 후 닫기</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   ✏️ 프로필 정보 — 여기 값만 바꾸면 페이지 전체에 반영됩니다.
+   (화면 우측 상단 [편집] 버튼으로도 바로 수정 가능)
+   ========================================================= */
+const PROFILE = {
+  name:     "홍길동",          // 이름
+  company:  "현대제철",        // 자기소개(회사)
+  dept:     "연주정비",        // 소속
+  role:     "연주설비정비",    // 담당업무
+  years:    "4",               // 주요경력(년)
+};
+
+/* ---------- 아래는 동작 코드 ---------- */
+const STORE_KEY = "portfolio-edits-v1";
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+
+function loadSaved(){
+  try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch(e){ return {}; }
+}
+function apply(){
+  const saved = loadSaved();
+  // PROFILE 기본값 적용
+  Object.entries(PROFILE).forEach(([k,v])=>{
+    $$(`[data-key="${k}"]`).forEach(el=>{ el.textContent = v; });
+  });
+  // 소개 문구 안의 회사명도 PROFILE에 맞춤 (편집 전 기본 문구일 때)
+  const intro = $('[data-key="intro"]');
+  if(intro && !saved.intro){
+    intro.textContent = `${PROFILE.company} ${PROFILE.dept} 소속으로 ${PROFILE.role} 업무를 담당하고 있습니다. ${PROFILE.years}년간 현장에서 쌓은 설비 경험을 바탕으로, 반복되는 업무를 디지털 도구로 개선하는 바이브코딩에 도전하고 있습니다.`;
+  }
+  const c1t = $('[data-key="c1t"]'), c1d = $('[data-key="c1d"]');
+  if(c1t && !saved.c1t) c1t.textContent = `${PROFILE.company} ${PROFILE.dept} · ${PROFILE.role}`;
+  if(c1d && !saved.c1d) c1d.textContent = `${PROFILE.role} 업무 수행 (경력 ${PROFILE.years}년)`;
+  const t1 = $('[data-key="tag1"]'); if(t1 && !saved.tag1) t1.textContent = PROFILE.role;
+  // 편집 화면에서 저장한 값 덮어쓰기
+  Object.entries(saved).forEach(([k,v])=>{
+    $$(`[data-key="${k}"]`).forEach(el=>{ el.textContent = v; });
+  });
+  updateAvatar();
+}
+function updateAvatar(){
+  const n = ($('[data-key="name"]')?.textContent || "").trim();
+  $('#avatar').textContent = n ? n[0] : "?";
+}
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'),1600);
+}
+
+/* 편집 모드 */
+const editBtn = $('#editBtn');
+function setEditing(on){
+  document.body.classList.toggle('editing', on);
+  editBtn.classList.toggle('on', on);
+  editBtn.textContent = on ? '✔ 편집 중' : '✏️ 편집';
+  $$('[data-key]').forEach(el=>{ el.contentEditable = on ? 'true' : 'false'; });
+}
+editBtn.addEventListener('click', ()=> setEditing(!document.body.classList.contains('editing')));
+
+// 같은 key를 가진 요소들을 실시간 동기화
+document.addEventListener('input', e=>{
+  const el = e.target.closest('[data-key]'); if(!el) return;
+  const k = el.dataset.key, v = el.textContent;
+  $$(`[data-key="${k}"]`).forEach(o=>{ if(o!==el) o.textContent = v; });
+  if(k==='name') updateAvatar();
+});
+// 편집 중 링크 이동 막기 + Enter 줄바꿈 방지
+document.addEventListener('click', e=>{
+  if(document.body.classList.contains('editing') && e.target.closest('[data-key]') && e.target.closest('a')) e.preventDefault();
+}, true);
+document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' && e.target.closest?.('[data-key]') && !['intro','roleDesc','lead'].includes(e.target.dataset.key)){
+    e.preventDefault(); e.target.blur();
+  }
+});
+
+$('#saveBtn').addEventListener('click', ()=>{
+  const data = {};
+  $$('[data-key]').forEach(el=>{ data[el.dataset.key] = el.textContent.trim(); });
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(data)); toast('저장되었습니다'); }
+  catch(e){ toast('이 환경에서는 저장이 제한됩니다'); }
+  setEditing(false);
+});
+$('#resetBtn').addEventListener('click', ()=>{
+  try { localStorage.removeItem(STORE_KEY); } catch(e){}
+  apply(); toast('기본값으로 되돌렸습니다');
+});
+
+/* 클릭 리플 (즉각 반응) */
+document.addEventListener('pointerdown', e=>{
+  const host = e.target.closest('.proj, .btn'); if(!host || document.body.classList.contains('editing')) return;
+  const r = host.getBoundingClientRect(), size = Math.max(r.width, r.height);
+  const s = document.createElement('span'); s.className = 'ripple';
+  s.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX-r.left-size/2}px;top:${e.clientY-r.top-size/2}px`;
+  host.appendChild(s); setTimeout(()=>s.remove(), 450);
+});
+
+$('#yr').textContent = new Date().getFullYear();
+apply();
+</script>
+</body>
+</html>
